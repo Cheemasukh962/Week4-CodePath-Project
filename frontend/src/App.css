@@ -1,0 +1,575 @@
+.desk {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 28px 64px;
+}
+
+/* ---------- masthead ---------- */
+
+.masthead {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.masthead-rule {
+  height: 3px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  margin: 10px 0;
+}
+
+.masthead h1 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 6px 0 2px;
+}
+
+.masthead-sub {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-bottom: 8px;
+}
+
+/* ---------- layout: asymmetric split ---------- */
+
+.bench {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .bench {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+/* ---------- manuscript panel ---------- */
+
+.word-count {
+  color: var(--ink-faint);
+  letter-spacing: 0.08em;
+}
+
+.manuscript-paper {
+  width: 100%;
+  min-height: 340px;
+  resize: vertical;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  box-shadow:
+    0 1px 0 var(--rule),
+    4px 4px 0 rgba(33, 29, 25, 0.07);
+  padding: 22px 24px;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink);
+  outline: none;
+  transition: box-shadow 0.2s ease;
+}
+
+.manuscript-paper:focus {
+  box-shadow:
+    0 1px 0 var(--rule),
+    4px 4px 0 rgba(184, 58, 30, 0.25);
+}
+
+.manuscript-paper::placeholder {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+.sample-tray {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.sample-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.sample-chip {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px dashed var(--ink-faint);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sample-chip:hover {
+  border-style: solid;
+  border-color: var(--vermillion);
+  color: var(--vermillion);
+  transform: translateY(-1px);
+}
+
+.submit-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  margin-top: 18px;
+}
+
+.creator-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.creator-field input {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  padding: 8px 10px;
+  color: var(--ink);
+  width: 160px;
+  outline: none;
+}
+
+.creator-field input:focus {
+  border-color: var(--ink);
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 10px 22px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--vermillion);
+  border-color: var(--vermillion);
+  box-shadow: 3px 3px 0 rgba(33, 29, 25, 0.25);
+  transform: translate(-1px, -1px);
+}
+
+.btn-examine {
+  flex: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border: none;
+  padding: 6px 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.btn-ghost:hover {
+  color: var(--vermillion);
+}
+
+/* ---------- notices ---------- */
+
+.notice {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  border-left: 3px solid var(--vermillion);
+  background: rgba(184, 58, 30, 0.06);
+  color: var(--ink);
+  padding: 10px 14px;
+}
+
+.notice-limit {
+  border-left-color: var(--ochre);
+  background: rgba(169, 120, 25, 0.08);
+}
+
+/* ---------- dossier / verdict ---------- */
+
+.dossier-empty {
+  border: 1px dashed var(--rule);
+  background: rgba(250, 246, 236, 0.55);
+  padding: 42px 30px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-style: italic;
+  line-height: 1.65;
+}
+
+.dossier-empty-mark {
+  font-size: 2.6rem;
+  color: var(--ink-faint);
+  font-style: normal;
+  margin-bottom: 8px;
+}
+
+.verdict {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  box-shadow: 4px 4px 0 rgba(33, 29, 25, 0.07);
+  padding: 22px 24px 16px;
+  animation: verdict-in 0.35s ease both;
+}
+
+@keyframes verdict-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.verdict-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.stamp {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  padding: 8px 14px;
+  border: 3px double currentColor;
+  border-radius: 3px;
+  transform: rotate(-2.5deg);
+  animation: stamp-in 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) both 0.15s;
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-2.5deg) scale(1.6);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-2.5deg) scale(1);
+  }
+}
+
+.stamp-ai {
+  color: var(--stamp-red);
+}
+
+.stamp-human {
+  color: var(--verdant);
+}
+
+.stamp-uncertain {
+  color: var(--ochre);
+}
+
+.confidence {
+  text-align: right;
+}
+
+.confidence-value {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 2.6rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.confidence-unit {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: 4px;
+}
+
+.verdict-article {
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 14px 0 18px;
+}
+
+/* ---------- signals ---------- */
+
+.signals {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.signal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.signal-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
+.signal-name {
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.signal-score {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.signal-track {
+  height: 8px;
+  background: var(--paper-deep);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.signal-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--verdant), var(--ochre) 55%, var(--stamp-red));
+  background-size: 340px 100%;
+  border-radius: 999px;
+  transition: width 0.7s cubic-bezier(0.25, 1, 0.35, 1);
+}
+
+.signal-fill-offline {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--paper-deep),
+    var(--paper-deep) 5px,
+    var(--rule) 5px,
+    var(--rule) 10px
+  );
+}
+
+.signal-note {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.03em;
+}
+
+.degraded-note {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--ochre);
+}
+
+/* ---------- transparency label card ---------- */
+
+.label-card {
+  margin: 20px 0 6px;
+  border-top: 1px solid var(--ink);
+  padding-top: 14px;
+}
+
+.label-card figcaption {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 8px;
+}
+
+.label-card blockquote {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  border-left: 3px solid var(--ink);
+  padding-left: 14px;
+  color: var(--ink);
+}
+
+/* ---------- appeal ---------- */
+
+.appeal-zone {
+  margin-top: 16px;
+  border-top: 1px dashed var(--rule);
+  padding-top: 10px;
+}
+
+.appeal-open {
+  padding-left: 0;
+}
+
+.appeal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.appeal-form label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.appeal-form textarea {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 10px 12px;
+  resize: vertical;
+  outline: none;
+}
+
+.appeal-form textarea:focus {
+  border-color: var(--ink);
+}
+
+.appeal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.appeal-confirm {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--verdant);
+  line-height: 1.5;
+}
+
+.appeal-error {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--stamp-red);
+}
+
+.docket-id {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+/* ---------- ledger ---------- */
+
+.ledger-section {
+  margin-top: 44px;
+}
+
+.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
+.ledger th {
+  text-align: left;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.66rem;
+  color: var(--ink-faint);
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.ledger td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  color: var(--ink-soft);
+}
+
+.ledger-id {
+  color: var(--ink-faint);
+}
+
+.ledger-note {
+  max-width: 380px;
+  font-style: italic;
+}
+
+.ledger-appeal td {
+  background: rgba(169, 120, 25, 0.07);
+  color: var(--ink);
+}
+
+.ledger-empty {
+  font-style: italic;
+  color: var(--ink-faint);
+  padding: 18px 4px;
+}
+
+/* ---------- colophon ---------- */
+
+.colophon {
+  margin-top: 40px;
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+}
