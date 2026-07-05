@@ -11,6 +11,9 @@ Design spec: [planning.md](planning.md) (written before implementation).
 
 ---
 
+
+**Video: https://youtu.be/7wpbF2Eel5w **
+
 ## Setup
 
 ```bash
